@@ -1,10 +1,12 @@
 import requests
 from datetime import datetime
+import os
 
-API_KEY = "99a930bd72dd837da2913adb16b2cf07"
-APP_ID = "d14dbcb9"
+API_KEY = os.environ.get('API_KEY')
+APP_ID = os.environ.get('APP_ID')
 
-SHEETY_ENDPOINT = "https://api.sheety.co/495bee945b60f16d5a876dcd6f631538/workoutTrackerFinal/workouts"
+SHEETY_ENDPOINT = os.environ.get('SHEETY_ENDPOINT')
+SHEETY_TOKEN = os.environ.get('SHEETY_TOKEN')
 
 def get_exersice_stats(query_text):
     url = "https://trackapi.nutritionix.com/v2/natural/exercise"
@@ -31,7 +33,11 @@ def post_row(row: dict):
     body = {
         "workout": row
     }
-    res = requests.post(url = SHEETY_ENDPOINT, json=body)
+    headers = {
+        "Authorization": f"Bearer {SHEETY_TOKEN}",
+    }
+
+    res = requests.post(url = SHEETY_ENDPOINT, json=body, headers=headers)
     res.raise_for_status()
     print(res.text)
 
